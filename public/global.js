@@ -109,6 +109,11 @@ function formatPercent(rate, options = {}) {
 
 function clearAuthSession() {
     AUTH_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
+    // Also wipe the offline API cache (see sw.js/pwa.js) so a second user of
+    // this device never sees the previous account's cached financial data.
+    if (typeof window.AW_clearOfflineData === 'function') {
+        try { window.AW_clearOfflineData(); } catch (_) {}
+    }
 }
 
 function userAvatarUrl(username) {
@@ -637,6 +642,11 @@ function safeMoneyUpdate(id, amount) {
 
 window.globalSync = globalSync;
 window.logout = function() {
+    // Unsubscribe Web Push BEFORE clearAuthSession() wipes the token — the
+    // backend needs the auth header to delete the subscription (pwa.js).
+    if (typeof window.AW_unsubscribePush === 'function') {
+        try { window.AW_unsubscribePush(); } catch (_) {}
+    }
     clearAuthSession();
     sessionStorage.clear();
     window.location.assign('/login.html');

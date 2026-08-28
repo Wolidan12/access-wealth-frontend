@@ -1,0 +1,62 @@
+{
+  "packageId": "com.accesswealthhq.app",
+  "host": "accesswealthhq.com",
+  "name": "Access Wealth",
+  "launcherName": "Access Wealth",
+  "display": "standalone",
+  "themeColor": "#112A46",
+  "themeColorDark": "#070d14",
+  "navigationColor": "#070d14",
+  "navigationColorDark": "#070d14",
+  "navigationDividerColor": "#112A46",
+  "navigationDividerColorDark": "#112A46",
+  "backgroundColor": "#070d14",
+  "enableNotifications": true,
+  "startUrl": "/dashboard.html?utm_source=pwa",
+  "iconUrl": "https://accesswealthhq.com/icons/icon-512.png",
+  "maskableIconUrl": "https://accesswealthhq.com/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./signing.keystore",
+    "alias": "access-wealth"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "url": "/dashboard.html",
+      "icon": "/icons/icon-192.png",
+      "chosenIconUrl": "https://accesswealthhq.com/icons/icon-192.png"
+    },
+    {
+      "name": "Deposit",
+      "short_name": "Deposit",
+      "url": "/deposit.html",
+      "icon": "/icons/icon-192.png",
+      "chosenIconUrl": "https://accesswealthhq.com/icons/icon-192.png"
+    },
+    {
+      "name": "Withdraw",
+      "short_name": "Withdraw",
+      "url": "/withdraw.html",
+      "icon": "/icons/icon-192.png",
+      "chosenIconUrl": "https://accesswealthhq.com/icons/icon-192.png"
+    }
+  ],
+  "webManifestUrl": "https://accesswealthhq.com/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": { "enabled": false },
+    "playBilling": { "enabled": false }
+  },
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "isChromeOSOnly": false,
+  "enableSiteSettingsShortcut": true,
+  "generatorApp": "@bubblewrap/cli",
+  "generator": "@bubblewrap/cli"
+}

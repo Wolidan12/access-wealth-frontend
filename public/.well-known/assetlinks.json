@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.accesswealthhq.app",
+      "sha256_cert_fingerprints": [
+        "DE:0C:0F:CA:EC:2D:CE:64:5A:C6:45:87:EA:ED:29:CC:19:5A:DE:9A:EB:88:C4:4D:D2:34:A8:E9:31:01:FA:FB"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.get_login_creds"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.accesswealthhq.app",
+      "sha256_cert_fingerprints": [
+        "DE:0C:0F:CA:EC:2D:CE:64:5A:C6:45:87:EA:ED:29:CC:19:5A:DE:9A:EB:88:C4:4D:D2:34:A8:E9:31:01:FA:FB"
+      ]
+    }
+  }
+]

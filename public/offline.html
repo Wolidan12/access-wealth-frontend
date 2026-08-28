@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're offline – Access Wealth</title>
+    <link rel="icon" href="/favicon.ico">
+    <!-- PWA head -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#112A46">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Access Wealth">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <script src="/pwa.js" defer></script>
+    <!-- /PWA head -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(1200px 800px at 70% -10%, #112A46 0%, #0a1425 45%, #070d14 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #e8edf5;
+            padding: 24px;
+            text-align: center;
+        }
+        .card {
+            max-width: 460px;
+            width: 100%;
+            background: rgba(17, 42, 70, 0.55);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 24px;
+            padding: 48px 32px;
+            backdrop-filter: blur(10px);
+        }
+        .logo {
+            width: 96px;
+            height: 96px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+        .signal { font-size: 44px; margin-bottom: 12px; display: block; }
+        h1 { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+        p { color: #8a99af; font-size: 15px; line-height: 1.65; margin-bottom: 28px; }
+        .gold { color: #d4af37; font-weight: 600; }
+        button {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #0b1421;
+            border: 0;
+            border-radius: 14px;
+            padding: 14px 32px;
+            font: 800 15px 'Inter', system-ui, sans-serif;
+            cursor: pointer;
+            box-shadow: 0 12px 28px rgba(212, 175, 55, 0.3);
+            transition: transform .15s ease;
+        }
+        button:active { transform: scale(0.97); }
+        .hint { margin-top: 18px; font-size: 12.5px; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img class="logo" src="/icons/icon-192.png" alt="Access Wealth">
+        <span class="signal">📡</span>
+        <h1>You're offline</h1>
+        <p>
+            This page wasn't synced yet. Once you're back online, Access Wealth will
+            <span class="gold">load your latest balances and activity</span> automatically.
+        </p>
+        <button onclick="window.location.reload()">Try again</button>
+        <div class="hint">Your dashboard and other visited pages still work offline from your last sync.</div>
+    </div>
+    <script>
+        window.addEventListener('online', function () { window.location.reload(); });
+    </script>
+</body>
+</html>
