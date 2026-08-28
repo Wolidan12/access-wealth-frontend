@@ -139,8 +139,20 @@
                 const { ok, data, networkError } = await window.apiFetchJson(`/user/profile/${window.apiPathParam(username)}`);
                 if (ok && data.success && data.profile) {
                     document.getElementById('bankName').value = data.profile.bank_name || '';
-                    document.getElementById('accountNumber').value = data.profile.bank_account_number || '';
                     document.getElementById('accountHolder').value = data.profile.bank_account_holder || '';
+                    const savedNumber = data.profile.bank_account_number || '';
+                    const accountInput = document.getElementById('accountNumber');
+                    if (savedNumber.includes('*')) {
+                        // Backend masks account numbers on cached GET responses.
+                        // Keep the field empty with a hint; Reveal fetches the
+                        // full number via the dedicated non-cached endpoint.
+                        window.__awMaskedAccount = savedNumber;
+                        accountInput.value = '';
+                        accountInput.placeholder = `Saved: ${savedNumber} — Reveal or type a new number`;
+                        attachRevealButton(accountInput);
+                    } else {
+                        accountInput.value = savedNumber;
+                    }
                     return;
                 }
                 alertDiv.className = 'alert error';
@@ -154,6 +166,42 @@
             }
         }
 
+        // Backend exposes the full saved number only via POST /user/reveal-bank
+        // (Cache-Control: no-store) — never through cached GET responses.
+        async function revealSavedAccount() {
+            if (!window.__awMaskedAccount) return '';
+            try {
+                const { ok, data } = await window.apiFetchJson('/user/reveal-bank', { method: 'POST' });
+                if (ok && data && data.bank_account_number) return String(data.bank_account_number);
+            } catch (error) {
+                if (window.__AW_DEBUG__) console.warn('Reveal bank number failed:', error);
+            }
+            return '';
+        }
+
+        function attachRevealButton(input) {
+            if (document.getElementById('revealAccountBtn')) return;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'revealAccountBtn';
+            btn.textContent = 'Reveal saved number';
+            btn.style.cssText = 'margin-top:8px;background:transparent;border:1px solid rgba(212,175,55,.5);color:#d4af37;border-radius:10px;padding:8px 14px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;';
+            btn.addEventListener('click', async () => {
+                btn.disabled = true;
+                btn.textContent = 'Revealing…';
+                const full = await revealSavedAccount();
+                btn.disabled = false;
+                if (full) {
+                    input.value = full;
+                    input.placeholder = 'Account number';
+                    btn.remove();
+                } else {
+                    btn.textContent = 'Could not reveal — type your 10-digit number';
+                }
+            });
+            input.parentElement.appendChild(btn);
+        }
+
         let isSubmittingBank = false;
         document.getElementById('bankForm').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -164,12 +212,26 @@
             alertDiv.style.display = 'none';
 
             const bank_name = document.getElementById('bankName').value.trim();
-            const account_number = document.getElementById('accountNumber').value.replace(/\D/g, '');
+            let account_number = document.getElementById('accountNumber').value.replace(/\D/g, '');
             const account_holder = document.getElementById('accountHolder').value.trim();
 
-            if (!bank_name || !account_number || !account_holder) {
+            // The field may be empty because the saved number is masked
+            // (e.g. "****6789"). Reveal it from the server instead of forcing
+            // the user to re-type an unchanged number.
+            if (!account_number && window.__awMaskedAccount) {
+                account_number = (await revealSavedAccount()).replace(/\D/g, '');
+                if (account_number) document.getElementById('accountNumber').value = account_number;
+            }
+
+            if (!bank_name || !account_holder) {
                 alertDiv.className = 'alert error';
-                alertDiv.innerText = 'Please fill in all bank fields.';
+                alertDiv.innerText = 'Please fill in bank name and account holder.';
+                alertDiv.style.display = 'block';
+                return;
+            }
+            if (!account_number) {
+                alertDiv.className = 'alert error';
+                alertDiv.innerText = 'Enter your 10-digit account number (or tap Reveal).';
                 alertDiv.style.display = 'block';
                 return;
             }

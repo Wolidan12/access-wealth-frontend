@@ -16,7 +16,7 @@
  * Bump AW_SW_VERSION on every deploy that changes files in APP_SHELL so
  * installed apps pick up the new build on their next launch.
  */
-const AW_SW_VERSION = 'aw-1.0.0';
+const AW_SW_VERSION = 'aw-1.0.1';
 const SHELL_CACHE = `${AW_SW_VERSION}-shell`;
 const STATIC_CACHE = `${AW_SW_VERSION}-static`;
 const API_CACHE = `${AW_SW_VERSION}-api`;
@@ -81,8 +81,10 @@ const CACHEABLE_ORIGINS = [
     'ui-avatars.com'
 ];
 
-// Auth + admin surfaces are always answered by the live network.
-const API_NEVER_CACHE = /\/api\/(login|register|logout|refresh-token|forgot-password|reset-password|admin)(\/|$|\?)/;
+// Auth, admin, push, and health surfaces are always answered by the live
+// network. /api/health in particular must never be served from cache — a
+// cached 200 would mask a real outage (backend marks it no-store).
+const API_NEVER_CACHE = /\/api\/(login|register|logout|refresh-token|forgot-password|reset-password|admin|health|push)(\/|$|\?)/;
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
@@ -110,6 +112,42 @@ self.addEventListener('message', (event) => {
         // user of this device never sees the previous person's finances.
         event.waitUntil(caches.delete(API_CACHE));
     }
+});
+
+// ---------------------------------------------------------------------------
+// Web Push (backend: /api/push/*) — deposit/withdrawal/plan/broadcast alerts.
+// ---------------------------------------------------------------------------
+self.addEventListener('push', (event) => {
+    let payload = {};
+    try {
+        payload = event.data ? event.data.json() : {};
+    } catch (_) {
+        payload = { title: 'Access Wealth', body: event.data ? event.data.text() : '' };
+    }
+    const title = payload.title || 'Access Wealth';
+    event.waitUntil(self.registration.showNotification(title, {
+        body: payload.body || '',
+        icon: '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
+        tag: payload.tag || 'access-wealth',
+        renotify: Boolean(payload.tag),
+        data: { url: payload.url || '/dashboard.html' }
+    }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+    const url = (event.notification.data && event.notification.data.url) || '/dashboard.html';
+    event.waitUntil((async () => {
+        const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        for (const client of windows) {
+            if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+                try { await client.navigate(url); } catch (_) { /* older clients */ }
+                return client.focus();
+            }
+        }
+        return self.clients.openWindow(url);
+    })());
 });
 
 self.addEventListener('fetch', (event) => {

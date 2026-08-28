@@ -642,6 +642,11 @@ function safeMoneyUpdate(id, amount) {
 
 window.globalSync = globalSync;
 window.logout = function() {
+    // Unsubscribe Web Push BEFORE clearAuthSession() wipes the token — the
+    // backend needs the auth header to delete the subscription (pwa.js).
+    if (typeof window.AW_unsubscribePush === 'function') {
+        try { window.AW_unsubscribePush(); } catch (_) {}
+    }
     clearAuthSession();
     sessionStorage.clear();
     window.location.assign('/login.html');
