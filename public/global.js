@@ -109,6 +109,11 @@ function formatPercent(rate, options = {}) {
 
 function clearAuthSession() {
     AUTH_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
+    // Also wipe the offline API cache (see sw.js/pwa.js) so a second user of
+    // this device never sees the previous account's cached financial data.
+    if (typeof window.AW_clearOfflineData === 'function') {
+        try { window.AW_clearOfflineData(); } catch (_) {}
+    }
 }
 
 function userAvatarUrl(username) {

@@ -24,3 +24,16 @@ yarn-error.log*
 
 # Local verification harness output
 /tmp-harness
+
+# Android (TWA) — generated Gradle project, keystores and build artifacts.
+# Only android/twa-manifest.json is committed; `bubblewrap build` regenerates
+# the rest on demand.
+/android/app/
+/android/.gradle/
+/android/gradle/
+/android/gradlew*
+/android/local.properties
+/android/*.keystore
+/android/*.apk
+/android/*.aab
+/android/app-release-bundle.aab

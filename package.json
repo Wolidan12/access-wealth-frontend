@@ -1,0 +1,13 @@
+{
+  "name": "access-wealth-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Access Wealth — installable progressive web app + Android TWA build kit",
+  "scripts": {
+    "preview": "node scripts/mock-api-server.cjs 4173",
+    "icons": "node scripts/generate-app-icons.mjs",
+    "android:init": "npx @bubblewrap/cli init --manifest https://accesswealthhq.com/manifest.json --directory android",
+    "android:build": "npx @bubblewrap/cli build --directory android",
+    "android:doctor": "npx @bubblewrap/cli doctor"
+  }
+}

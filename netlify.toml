@@ -1,6 +1,30 @@
 [build]
 publish = "public"
 
+# PWA: the service worker and manifest must never be served stale, otherwise
+# installed apps would keep running an old build after each deploy.
+[[headers]]
+for = "/sw.js"
+  [headers.values]
+  Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+for = "/pwa.js"
+  [headers.values]
+  Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+for = "/manifest.json"
+  [headers.values]
+  Cache-Control = "no-cache"
+
+# Android Digital Asset Links must be served as JSON for app-link verification.
+[[headers]]
+for = "/.well-known/assetlinks.json"
+  [headers.values]
+  Content-Type = "application/json"
+  Cache-Control = "public, max-age=3600"
+
 # Same-origin /api/* must reach Railway. force=true prevents the static
 # fallback from serving index.html for /api/health and /api/login.
 [[redirects]]
