@@ -79,10 +79,11 @@ plans, Deposit, Withdrawal, Referral page. On any Android phone: install the app
 ## Mandatory before you can submit
 - ✅ Signing key (`~/android-app/signing.keystore` / GitHub secrets)
 - ✅ Feature graphic + icon (this repo)
-- ⚠️ **Privacy policy URL** — Play rejects financial apps without one. Publish a
-  policy at e.g. `https://accesswealthhq.com/privacy.html` first (ask me to
-  draft the page — very quick).
-- ⚠️ Support email (e.g. support@accesswealthhq.com) shown on the listing
+- ✅ **Privacy policy** — `public/privacy.html` (NDPA-compliant, branded);
+  once deployed, the listing URL is `https://accesswealthhq.com/privacy.html`
+- ⚠️ Support email (e.g. support@accesswealthhq.com) shown on the listing —
+  the policy references it, so make sure the mailbox exists or swap in the
+  real support address in `privacy.html` before submitting
 - Country availability: start with **Nigeria**, add others later
 
 ## Release

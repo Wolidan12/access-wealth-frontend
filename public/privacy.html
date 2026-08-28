@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Access Wealth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        :root {
+            --bg-body: #070d14;
+            --bg-cards: #112A46;
+            --bg-soft: #0f1d33;
+            --text-main: #ffffff;
+            --text-muted: #8a99af;
+            --gold: #d4af37;
+            --gold-deep: #b8860b;
+            --line: rgba(212, 175, 55, 0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); line-height: 1.7; font-size: 15px; }
+        .policy-shell { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+        .policy-hero { background: var(--bg-cards); border: 1px solid var(--line); border-radius: 20px; padding: 36px; text-align: center; margin-bottom: 28px; box-shadow: 0 15px 35px rgba(0,0,0,0.35); }
+        .policy-hero .auth-logo { font-size: 34px; color: var(--gold); margin-bottom: 10px; display: inline-block; }
+        .policy-hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+        .policy-hero p { color: var(--text-muted); font-size: 13.5px; }
+        .policy-card { background: var(--bg-cards); border: 1px solid var(--line); border-radius: 20px; padding: 36px; box-shadow: 0 15px 35px rgba(0,0,0,0.35); }
+        .policy-card h2 { font-size: 19px; color: var(--gold); margin: 30px 0 10px; display: flex; align-items: center; gap: 10px; }
+        .policy-card h2:first-child { margin-top: 0; }
+        .policy-card p, .policy-card li { color: #c9d3e0; margin-bottom: 10px; font-weight: 300; }
+        .policy-card ul { padding-left: 22px; margin-bottom: 12px; }
+        .policy-card li { margin-bottom: 6px; }
+        .policy-card strong { color: var(--text-main); font-weight: 600; }
+        .policy-card a { color: var(--gold); text-decoration: none; font-weight: 500; }
+        .policy-card a:hover { text-decoration: underline; }
+        .callout { background: var(--bg-soft); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; padding: 16px 18px; margin: 16px 0; color: #c9d3e0; }
+        .policy-foot { text-align: center; margin-top: 28px; font-size: 13px; color: var(--text-muted); }
+        .policy-foot a { color: var(--gold); text-decoration: none; font-weight: 600; }
+        @media (max-width: 640px) { .policy-card, .policy-hero { padding: 24px 20px; } }
+    </style>
+    <link rel="stylesheet" href="/brand.css">
+    <script src="/brand.js" defer></script>
+
+    <!-- PWA head -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#112A46">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Access Wealth">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <script src="/pwa.js" defer></script>
+    <!-- /PWA head -->
+</head>
+<body>
+    <div class="policy-shell">
+        <div class="policy-hero">
+            <i class="fa-solid fa-shield-halved auth-logo"></i>
+            <h1>Privacy Policy</h1>
+            <p>Access Wealth — how we collect, use, and protect your information.<br>
+            <strong style="color:#d4af37">Last updated: 28 August 2026</strong></p>
+        </div>
+
+        <div class="policy-card">
+            <h2>1. Who we are</h2>
+            <p><strong>Access Wealth</strong> ("we", "our", "the platform") operates the Access Wealth website and mobile application, available at <a href="https://accesswealthhq.com">accesswealthhq.com</a>. We provide investment plans, daily earning tasks, referral rewards, advertising services, and airtime, data and bulk-SMS purchases to members in Nigeria. This policy explains our practices as required by the <strong>Nigeria Data Protection Act (NDPA) 2023</strong> and, where applicable, the Nigeria Data Protection Regulation (NDPR) and Google Play's policies for financial applications.</p>
+
+            <h2>2. Information we collect</h2>
+            <ul>
+                <li><strong>Account information:</strong> name, username, email address, and encrypted password.</li>
+                <li><strong>Contact details:</strong> phone number (used for airtime/data purchases and support).</li>
+                <li><strong>Financial information:</strong> wallet and earnings balances, deposit and withdrawal history, and your Nigerian bank details (bank name, account number, account holder) used to pay withdrawals. Bank account numbers are stored securely and are <strong>masked in every standard API response</strong>; the full number is only ever returned through a dedicated, non-cached request from your signed-in device.</li>
+                <li><strong>Activity data:</strong> investment plans activated, tasks completed, spin-wheel results, referral records, and advertising campaign submissions.</li>
+                <li><strong>Device &amp; technical data:</strong> device type, app version, push-notification subscription token (only with your permission), IP address, and approximate location derived from it, for security and fraud prevention.</li>
+                <li><strong>Support data:</strong> messages you send to our support team, including via Telegram.</li>
+            </ul>
+
+            <h2>3. Data stored on your device</h2>
+            <p>The Access Wealth app keeps working when your connection drops. To do this it stores, on <strong>your device only</strong>:</p>
+            <ul>
+                <li>your sign-in session tokens (kept in your browser/app storage, rotated automatically), and</li>
+                <li>a temporary copy of your <strong>last-synced balance and activity</strong> so screens can open offline.</li>
+            </ul>
+            <div class="callout"><strong>Privacy by design:</strong> this offline copy is <strong>permanently deleted the moment you sign out</strong> or your session ends, so anyone else using the device never sees your finances. You can also clear it anytime via your browser/app settings.</div>
+
+            <h2>4. How we use your information</h2>
+            <ul>
+                <li>Create and secure your account, and keep you signed in.</li>
+                <li>Process deposits, plan activations, earnings, and <strong>withdrawals to your bank</strong>.</li>
+                <li>Fulfill airtime, data, and bulk-SMS purchases.</li>
+                <li>Credit referral bonuses and display leaderboards/activity.</li>
+                <li>Send service emails (verification, approvals, receipts) and — only if you enable it — <strong>push notifications</strong> about deposits, withdrawals, plan activation, and announcements. You can disable notifications anytime in your device settings.</li>
+                <li>Detect fraud, abuse, and unauthorized access, and comply with legal obligations.</li>
+            </ul>
+
+            <h2>5. Legal bases (NDPA 2023)</h2>
+            <p>We process your data to (a) <strong>perform our contract</strong> with you (operating your account and paying you), (b) meet <strong>legal and regulatory</strong> obligations (financial record-keeping), (c) serve our <strong>legitimate interests</strong> in security and fraud prevention, and (d) with your <strong>consent</strong> — for push notifications and optional marketing — which you may withdraw at any time.</p>
+
+            <h2>6. When we share information</h2>
+            <p>We <strong>never sell</strong> your personal data. We share only what is necessary with: <strong>payment processors and banks</strong> (to settle deposits/withdrawals), <strong>telecom providers/aggregators</strong> (to deliver airtime, data and SMS you buy), <strong>hosting providers</strong> (our frontend is served by Netlify/Vercel and our secure API by Railway), and <strong>regulators/law enforcement</strong> where the law requires it. Advertising submissions you create for sponsored posts are shown to other members only with your chosen content.</p>
+
+            <h2>7. International transfers</h2>
+            <p>Our infrastructure providers (Railway, Netlify/Vercel) may process data outside Nigeria. Where this happens we rely on appropriate safeguards consistent with the NDPA, and all connections use <strong>HTTPS encryption in transit</strong>.</p>
+
+            <h2>8. Security</h2>
+            <p>We protect your data with TLS encryption in transit, hashed passwords, short-lived access tokens with rotating refresh tokens (a password change signs out every device), per-account sign-in throttling, masked bank numbers, and least-privilege access for staff. No method is perfect, but we continually review our safeguards.</p>
+
+            <h2>9. Retention</h2>
+            <p>We keep account and transaction records while your account exists and afterwards as long as Nigerian financial record-keeping rules require. Inactive offline caches live only on your device and are removed on sign-out or app removal.</p>
+
+            <h2>10. Your rights</h2>
+            <p>You may <strong>access, correct, export, restrict, or delete</strong> your personal data, object to certain processing, and withdraw consent at any time. To exercise any right, contact us (below). You may also lodge a complaint with the <strong>Nigeria Data Protection Commission (NDPC)</strong>.</p>
+
+            <h2>11. Children</h2>
+            <p>Access Wealth is a financial product for adults. You must be <strong>18 or older</strong> to register or invest. We do not knowingly collect data from minors; any such account will be closed and its data deleted.</p>
+
+            <h2>12. Cookies &amp; tracking</h2>
+            <p>We use only <strong>essential</strong> cookies/storage: sign-in session tokens, your theme preference, and the offline app cache described above. We do not use advertising trackers or third-party analytics cookies.</p>
+
+            <h2>13. Changes to this policy</h2>
+            <p>If we make material changes we will notify you in the app and update the "Last updated" date above. Continuing to use Access Wealth after an update means you accept the revised policy.</p>
+
+            <h2>14. Contact us</h2>
+            <p>Questions, requests, or complaints about your data:</p>
+            <ul>
+                <li>Email: <a href="mailto:support@accesswealthhq.com">support@accesswealthhq.com</a></li>
+                <li>Telegram: <a href="https://t.me/accesswealthofficial" target="_blank" rel="noopener noreferrer">@accesswealthofficial</a></li>
+                <li>In-app: <a href="/support.html">Support page</a></li>
+            </ul>
+        </div>
+
+        <div class="policy-foot">
+            <a href="/login.html">← Back to Access Wealth</a>
+        </div>
+    </div>
+</body>
+</html>

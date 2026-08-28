@@ -16,7 +16,7 @@
  * Bump AW_SW_VERSION on every deploy that changes files in APP_SHELL so
  * installed apps pick up the new build on their next launch.
  */
-const AW_SW_VERSION = 'aw-1.0.1';
+const AW_SW_VERSION = 'aw-1.0.2';
 const SHELL_CACHE = `${AW_SW_VERSION}-shell`;
 const STATIC_CACHE = `${AW_SW_VERSION}-static`;
 const API_CACHE = `${AW_SW_VERSION}-api`;
@@ -49,6 +49,7 @@ const APP_SHELL = [
     '/buy-courses.html',
     '/invoice.html',
     '/payment-links.html',
+    '/privacy.html',
     '/support.html',
     '/support-agent.html',
     '/admin.html',
